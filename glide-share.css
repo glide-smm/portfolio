@@ -1,0 +1,89 @@
+/* Glide SMM — approved icon-only share UI */
+.case-hero .case-tag.gl-share-anchor,
+.article-hero .breadcrumb.gl-share-anchor,
+.hero .breadcrumb.gl-share-anchor{
+ display:flex;align-items:center;position:relative;min-height:40px;padding-right:56px;
+}
+.gl-share-trigger{
+ position:absolute;top:0;right:0;display:grid;place-items:center;
+ width:40px;height:40px;padding:0;margin:0;min-width:40px;
+ background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.78);
+ color:#fff;border-radius:50%;cursor:pointer;transition:background .18s,transform .18s;
+ -webkit-tap-highlight-color:transparent;
+}
+.gl-share-trigger:hover{background:rgba(255,255,255,.22);transform:translateY(-1px)}
+.gl-share-trigger svg{
+ width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;
+ stroke-linecap:round;stroke-linejoin:round;
+}
+.gl-share-layer{
+ position:fixed;inset:0;background:rgba(19,12,18,.67);
+ z-index:9000;display:none;align-items:center;justify-content:center;padding:16px;
+}
+.gl-share-layer.open{display:flex}
+.gl-share-panel{
+ box-sizing:border-box;background:#fff;color:#1a1210;
+ width:min(100%,385px);max-height:95vh;max-height:95dvh;overflow-y:auto;
+ padding:26px 25px 25px;border-radius:24px;position:relative;text-align:center;
+ box-shadow:0 24px 90px rgba(0,0,0,.33);font-family:'Manrope',Arial,sans-serif;
+ font-size:16px;line-height:1.5;animation:gl-share-appear .18s ease-out;
+}
+@keyframes gl-share-appear{from{opacity:.4;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.gl-share-panel h2{
+ font:600 17px/1.4 'Manrope',Arial,sans-serif;
+ color:#1a1210;margin:0 28px 21px;text-transform:none;letter-spacing:0;
+}
+.gl-share-close{
+ position:absolute;right:17px;top:15px;width:33px;height:33px;
+ padding:0;border:0;border-radius:50%;background:transparent;
+ display:grid;place-items:center;color:#41323b;cursor:pointer;
+}
+.gl-share-close:hover{background:#f4ebef}
+.gl-share-close svg{
+ width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;
+ stroke-linecap:round;stroke-linejoin:round;
+}
+.gl-share-qr-shell{
+ box-sizing:border-box;width:min(100%,264px);padding:13px;
+ background:linear-gradient(125deg,#cf7f9b,#8b1a3a 50%,#452449);
+ border-radius:21px;margin:0 auto 15px;
+}
+.gl-share-qr-bg{
+ background:white;border-radius:12px;padding:7px;
+ display:flex;align-items:center;justify-content:center;
+}
+.gl-share-qr{
+ width:224px;height:224px;max-width:100%;
+ display:flex;align-items:center;justify-content:center;
+}
+.gl-share-qr canvas,.gl-share-qr img{
+ display:block!important;width:100%!important;height:100%!important;
+ object-fit:contain;border-radius:8px;
+}
+.gl-share-qr table{border-collapse:collapse!important}
+.gl-share-tip{
+ font:400 12px/1.5 'Manrope',Arial,sans-serif;color:#7c6e77;margin:0 0 19px;
+}
+.gl-share-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gl-share-action{
+ box-sizing:border-box;min-height:49px;display:flex;align-items:center;justify-content:center;gap:6px;
+ padding:9px 6px;background:#faf6f8;border:1px solid #e9dae2;
+ border-radius:12px;font:600 12px/1.4 'Manrope',Arial,sans-serif;
+ color:#281a22;white-space:nowrap;cursor:pointer;text-transform:none;letter-spacing:0;
+}
+.gl-share-action:hover{background:#f4e9ee}
+.gl-share-action svg{
+ width:16px;height:16px;flex-shrink:0;fill:none;stroke:currentColor;
+ stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;
+}
+.gl-share-feedback{
+ font:400 12px/1.5 'Manrope',Arial,sans-serif;color:#8b1a3a;min-height:18px;margin:11px 0 0;
+}
+.gl-share-trigger:focus-visible,.gl-share-action:focus-visible,.gl-share-close:focus-visible{
+ outline:2px solid #8b1a3a;outline-offset:3px
+}
+@media(max-width:380px){
+ .gl-share-panel{padding:22px 14px}.gl-share-action{font-size:11px}
+ .gl-share-qr-shell{max-width:245px}.gl-share-qr{width:209px;height:209px}
+}
+@media(prefers-reduced-motion:reduce){.gl-share-panel{animation:none}.gl-share-trigger{transition:none}}
