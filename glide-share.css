@@ -57,7 +57,7 @@
  display:flex;align-items:center;justify-content:center;
 }
 .gl-share-qr canvas,.gl-share-qr img{
- display:block!important;width:100%!important;height:100%!important;
+ display:block;width:100%!important;height:100%!important;
  object-fit:contain;border-radius:8px;
 }
 .gl-share-qr table{border-collapse:collapse!important}
